@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('code');
             $table->string('name');
+            $table->tinyInteger('type');
             $table->string('description');
             $table->timestamps();
         });

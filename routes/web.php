@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\BpjsController;
 use App\Http\Controllers\DiagnosisController;
+use App\Http\Controllers\IcdController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\MainController;
 use Illuminate\Support\Facades\Route;
@@ -17,4 +18,9 @@ Route::middleware('auth')->group(function () {
     Route::get('icd', [MainController::class, 'icd'])->name('icd');
     Route::get('diagnosis', [DiagnosisController::class, 'diagnosis'])->name('diagnosis');
     Route::get('bpjs', [BpjsController::class, 'bpjs'])->name('bpjs');
+
+    //ICD Data
+    Route::post('icd-create', [IcdController::class, 'icdCreate'])->name('icd-create');
+    Route::post('icd-update', [IcdController::class, 'icdUpdate'])->name('icd-update');
+    Route::post('icd-delete', [IcdController::class, 'icdDelete'])->name('icd-delete');
 });

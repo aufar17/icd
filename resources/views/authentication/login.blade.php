@@ -44,8 +44,8 @@
             @enderror
           </div>
 
-          <button type="submit" class="btn w-100 py-2 fs-5 fw-bold rounded-2"
-            style="background: linear-gradient(135deg, #28a745, #218838); color: white; transition: all 0.3s;">
+          <button type="submit" class="btn btn-primary w-100 py-2 fs-5 fw-bold rounded-2"
+            style="color: white; transition: all 0.3s;">
             Sign In
           </button>
         </form>

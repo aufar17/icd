@@ -10,6 +10,7 @@ class Icd extends Model
     protected $fillable = [
         'code',
         'name',
+        'type',
         'description'
     ];
 }

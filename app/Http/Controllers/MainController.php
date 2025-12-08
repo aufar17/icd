@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Icd;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -22,8 +23,10 @@ class MainController extends Controller
     public function icd()
     {
         $user = $this->session();
+        $icd = Icd::get();
         $data = [
-            'user' => $user
+            'user' => $user,
+            'icd' => $icd
         ];
         return view('icd', $data);
     }
