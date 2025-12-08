@@ -23,11 +23,11 @@ class LoginController extends Controller
         $user = User::where('username', $validator['username'])->first();
 
         if (! $user) {
-            return back()->withErrors(['username' => 'Username tidak ditemukan']);
+            return back()->withErrors(['username' => 'Username not found']);
         }
 
         if (! Hash::check($validator['password'], $user->password)) {
-            return back()->withErrors(['password' => 'Password salah']);
+            return back()->withErrors(['password' => 'Wrong password']);
         }
 
         Auth::login($user);

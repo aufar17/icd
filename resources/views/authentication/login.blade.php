@@ -1,55 +1,59 @@
-<!doctype html>
-<html lang="en">
-
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Flexy Free Bootstrap Admin Template by WrapPixel</title>
-  <link rel="shortcut icon" type="image/png" href="{{ asset('images/logos/favicon.png') }}" />
-  <link rel="stylesheet" href="{{ asset('css/styles.min.css') }}" />
-</head>
+<x-head />
 
 <body>
-  <div class="page-wrapper" id="main-wrapper" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full"
-    data-sidebar-position="fixed" data-header-position="fixed">
-    <div
-      class="position-relative overflow-hidden text-bg-light min-vh-100 d-flex align-items-center justify-content-center">
-      <div class="d-flex align-items-center justify-content-center w-100">
-        <div class="row justify-content-center w-100">
-          <div class="col-md-8 col-lg-6 col-xxl-3">
-            <div class="card mb-0">
-              <div class="card-body">
-                <a href="./index.html" class="text-nowrap logo-img text-center d-block py-3 w-100">
-                  <img src="{{ asset('images/logos/logo.svg') }}" alt="">
-                </a>
-                <p class="text-center">Your Social Campaigns</p>
-                <form action="{{ route('login-post') }}" method="POST">
-                  <div class="mb-3">
-                    <label for="exampleInputusername1" class="form-label">Username</label>
-                    <input type="text" class="form-control" id="exampleInputusername1" aria-describedby="usernameHelp"
-                      name="username">
-                  </div>
-                  <div class="mb-4">
-                    <label for="exampleInputPassword1" class="form-label">Password</label>
-                    <input type="password" class="form-control" id="exampleInputPassword1" name="password">
-                  </div>
-                  @csrf
-                  <button type="submit" class="btn btn-primary w-100 py-8 fs-4 mb-4 rounded-2">Sign In</button>
-                </form>
-                <div class="d-flex align-items-center justify-content-center">
-                  <p class="fs-4 mb-0 fw-bold">New to MaterialM?</p>
-                  <a class="text-primary fw-bold ms-2" href="./authentication-register.html">Create an account</a>
-                </div>
-              </div>
+  <div class="page-wrapper d-flex align-items-center justify-content-center min-vh-100"
+    style="background: linear-gradient(135deg, #f5f7fa, #c3cfe2);">
+
+    <div class="col-md-8 col-lg-6 col-xxl-3">
+      <div class="card mb-0 shadow-lg rounded-4 p-4 p-md-5"
+        style="backdrop-filter: blur(10px); background: rgba(255,255,255,0.85); transition: transform 0.3s;">
+
+        <a class="text-center d-block mb-3">
+          <img src="{{ asset('images/logo.png') }}" alt="Logo" style="height: 70px;">
+        </a>
+
+        <p class="text-center fs-5 fw-bolder mb-4 text-success" style="letter-spacing: 1px;">
+          Clinical Decision Support System of Coding
+        </p>
+
+        <form action="{{ route('login-post') }}" method="POST">
+          @csrf
+
+          <div class="mb-3 position-relative">
+            <label for="username" class="form-label fw-semibold">Username</label>
+            <input type="text" class="form-control form-control-md @error('username') is-invalid @enderror"
+              id="username" name="username" placeholder="Enter your username" style="transition: all 0.3s;">
+            @error('username')
+            <div class="invalid-feedback mt-1">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              {{ $message }}
             </div>
+            @enderror
           </div>
-        </div>
+
+          <div class="mb-4 position-relative">
+            <label for="password" class="form-label fw-semibold">Password</label>
+            <input type="password" class="form-control form-control-md @error('password') is-invalid @enderror"
+              id="password" name="password" placeholder="Enter your password"
+              style="transition: all 0.3s; padding-right: 40px;">
+            @error('password')
+            <div class="invalid-feedback mt-1">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              {{ $message }}
+            </div>
+            @enderror
+          </div>
+
+          <button type="submit" class="btn w-100 py-2 fs-5 fw-bold rounded-2"
+            style="background: linear-gradient(135deg, #28a745, #218838); color: white; transition: all 0.3s;">
+            Sign In
+          </button>
+        </form>
       </div>
     </div>
   </div>
-  <script src="{{ asset('libs/jquery/dist/jquery.min.js') }}"></script>
-  <script src="{{ asset('libs/bootstrap/dist/js/bootstrap.bundle.min.js') }}"></script>
-  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>
+
+  <x-script />
 </body>
 
 </html>

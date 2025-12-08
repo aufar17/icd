@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\BpjsController;
+use App\Http\Controllers\DiagnosisController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\MainController;
 use Illuminate\Support\Facades\Route;
@@ -10,6 +12,9 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::get('/', [MainController::class, 'home'])->name('home');
     Route::post('logout', [LoginController::class, 'logout'])->name('logout');
+    Route::get('/', [MainController::class, 'home'])->name('home');
+    Route::get('icd', [MainController::class, 'icd'])->name('icd');
+    Route::get('diagnosis', [DiagnosisController::class, 'diagnosis'])->name('diagnosis');
+    Route::get('bpjs', [BpjsController::class, 'bpjs'])->name('bpjs');
 });

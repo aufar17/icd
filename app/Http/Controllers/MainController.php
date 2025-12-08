@@ -7,8 +7,24 @@ use Illuminate\Support\Facades\Auth;
 
 class MainController extends Controller
 {
+    public function session()
+    {
+        return Auth::user();
+    }
     public function home()
     {
-        return view('home');
+        $user = $this->session();
+        $data = [
+            'user' => $user
+        ];
+        return view('home', $data);
+    }
+    public function icd()
+    {
+        $user = $this->session();
+        $data = [
+            'user' => $user
+        ];
+        return view('icd', $data);
     }
 }
