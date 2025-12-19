@@ -69,26 +69,6 @@
         </a>
       </div>
 
-      <div class="col-12">
-        <a href="{{ route('bpjs') }}" class="text-decoration-none">
-          <div class="wide-card d-flex flex-column flex-md-row align-items-center px-4 px-md-5 py-5 bg-green">
-
-            <div class="icon-big text-success me-md-4 mb-4 mb-md-0">
-              <i class="fa-solid fa-id-card"></i>
-            </div>
-
-            <div class="flex-grow-1 text-center text-md-start">
-              <h2 class="fw-bold m-0 text-dark">Manajemen BPJS</h2>
-              <p class="text-muted mt-2 mb-0 fs-5">
-                Mengelola data kepesertaan BPJS pasien secara mudah, cepat, dan efisien.
-              </p>
-            </div>
-
-            <i class="fa-solid fa-chevron-right arrow"></i>
-          </div>
-        </a>
-      </div>
-
     </div>
 
   </div>

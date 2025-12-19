@@ -29,28 +29,22 @@
                   <input type="number" class="form-control input-focus" name="text" placeholder="Nomor RM" required>
                 </div>
 
-                <div class="col-12 mb-4">
-                  <label class="form-label fw-semibold">Kode ICD - Diagnosis Utama <strong
-                      class="text-danger">*</strong></label>
-                  <select class="form-select input-focus" name="role" required>
-                    <option disabled selected>-- Pilih Kode --</option>
-                    <option value="admin">Admin</option>
-                    <option value="user">User</option>
-                    <option value="guest">Guest</option>
-                  </select>
-                </div>
-                <div class="col-12 mb-4">
+                <div class="col-12 mb-4 position-relative">
                   <label class="form-label fw-semibold">
-                    Kode ICD - Diagnosis Sekunder
-                    <i class="fa-solid fa-circle-info text-info" data-bs-toggle="tooltip" data-bs-placement="right"
-                      title="Optional"></i> </label>
-                  <select class="form-select input-focus" name="role" required>
-                    <option disabled selected>-- Pilih Kode --</option>
-                    <option value="admin">Admin</option>
-                    <option value="user">User</option>
-                    <option value="guest">Guest</option>
-                  </select>
+                    Kode ICD - Diagnosis Utama <strong class="text-danger">*</strong>
+                  </label>
+
+                  <input type="text" id="icd-search" class="form-control input-focus"
+                    placeholder="Cari kode ICD atau diagnosis..." autocomplete="off">
+
+                  <input type="hidden" name="icd_code" id="icd_code">
+
+                  <!-- Result -->
+                  <div id="icd-result" class="list-group position-absolute w-100 shadow-sm d-none"
+                    style="z-index: 1050; max-height: 260px; overflow-y: auto;">
+                  </div>
                 </div>
+
               </div>
 
               <div class="text-start">
@@ -73,11 +67,67 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-      return new bootstrap.Tooltip(tooltipTriggerEl)
-    })
-  });
+        const input = document.getElementById('icd-search');
+        const resultBox = document.getElementById('icd-result');
+        const hiddenCode = document.getElementById('icd_code');
+
+        let controller;
+
+        input.addEventListener('input', function () {
+            const keyword = this.value.trim();
+
+            if (keyword.length < 2) {
+                resultBox.classList.add('d-none');
+                resultBox.innerHTML = '';
+                return;
+            }
+
+            // Cancel request sebelumnya
+            if (controller) controller.abort();
+            controller = new AbortController();
+
+            fetch(`/api/icd/search?q=${encodeURIComponent(keyword)}`, {
+                signal: controller.signal
+            })
+            .then(res => res.json())
+            .then(data => {
+                resultBox.innerHTML = '';
+                if (!data.length) {
+                    resultBox.innerHTML = `
+                        <div class="list-group-item text-muted small">
+                            Data tidak ditemukan
+                        </div>`;
+                } else {
+                    data.forEach(item => {
+                        resultBox.innerHTML += `
+                            <button type="button"
+                                class="list-group-item list-group-item-action">
+                                <strong>${item.code}</strong> - ${item.name}
+                            </button>`;
+                    });
+                }
+                resultBox.classList.remove('d-none');
+            });
+        });
+
+        resultBox.addEventListener('click', function (e) {
+            if (!e.target.closest('.list-group-item')) return;
+
+            const text = e.target.closest('.list-group-item').innerText;
+            const code = text.split(' - ')[0];
+
+            input.value = text;
+            hiddenCode.value = code;
+            resultBox.classList.add('d-none');
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('#icd-search')) {
+                resultBox.classList.add('d-none');
+            }
+        });
+    });
   </script>
+
 
 </x-layout.app>
