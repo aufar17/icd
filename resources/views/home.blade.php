@@ -72,7 +72,7 @@
     </div>
     <div class="row gy-5 mt-0">
       <div class="col-12">
-        <a href="{{ route('diagnosis') }}" class="text-decoration-none">
+        <a href="{{ route('catatan') }}" class="text-decoration-none">
           <div class="wide-card d-flex flex-column flex-md-row align-items-center px-4 px-md-5 py-5 bg-green">
 
             <div class="icon-big text-success me-md-4 mb-4 mb-md-0">

@@ -45,50 +45,74 @@
 
 
         <template id="icd-item-template">
-          <li class="list-group-item border rounded-4 mb-3 shadow-sm">
+          <li class="list-group-item border-0 bg-transparent mb-4">
 
-            <div class="d-flex justify-content-between align-items-center icd-header fs-5 py-2"
-              data-bs-toggle="collapse" style="cursor:pointer">
-              <div class="d-flex align-items-center gap-3">
-                <span
-                  class="badge bg-primary bg-opacity-10 text-primary fw-semibold px-3 py-2 rounded-pill icd-kode"></span>
-                <span class="fw-semibold icd-diagnosis"></span>
+            <div class="card shadow-sm rounded-4 overflow-hidden">
+
+              <div class="card-header border-0 py-4 px-4 icd-header" data-bs-toggle="collapse" style="cursor:pointer">
+
+                <div class="d-flex justify-content-between align-items-start">
+
+                  <div>
+                    <span
+                      class="badge bg-primary bg-opacity-10 text-primary fw-semibold px-3 py-2 rounded-pill mb-2 icd-kode">
+                    </span>
+
+                    <h5 class="fw-bold mb-1 icd-diagnosis"></h5>
+                    <p class="text-muted mb-0 small">
+                      Klik untuk melihat detail kebijakan & catatan
+                    </p>
+                  </div>
+
+                  <div class="text-muted">
+                    <i class="fa-solid fa-chevron-down"></i>
+                  </div>
+
+                </div>
               </div>
-              <i class="fa-solid fa-chevron-down"></i>
-            </div>
 
-            <div class="collapse mt-3 icd-collapse">
-              <div class="border-top pt-3 small">
+              <div class="collapse icd-collapse">
+                <div class="card-body px-4 pt-3">
 
-                <div class="p-3 mb-3 rounded-3 bg-light border">
-                  <div class="d-flex align-items-center mb-1 text-primary fw-semibold">
-                    <i class="fa-solid fa-triangle-exclamation me-2"></i>
-                    Kebijakan
+                  <div class="p-3 rounded-3 bg-light border mb-4">
+                    <div class="fw-semibold text-primary mb-1">
+                      <i class="fa-solid fa-shield-halved me-2"></i>
+                      Kebijakan
+                    </div>
+                    <p class="mb-0 fw-bold icd-kebijakan"></p>
                   </div>
-                  <p class="mb-0 fw-bold icd-kebijakan"></p>
-                </div>
 
-                <div class="mb-3">
-                  <div class="d-flex align-items-center fw-semibold mb-2">
-                    <i class="fa-solid fa-list-check text-success me-2"></i>
-                    Aspek
+                  <div class="mb-4">
+                    <div class="fw-semibold mb-2">
+                      <i class="fa-solid fa-list-check text-success me-2"></i>
+                      Aspek
+                    </div>
+
+                    <ul class="list-group list-group-flush icd-aspek">
+                      <!-- diisi JS -->
+                    </ul>
                   </div>
-                  <ul class="list-group list-group-flush ps-0 icd-aspek"></ul>
-                </div>
 
-                <div>
-                  <div class="d-flex align-items-center fw-semibold mb-2">
-                    <i class="fa-solid fa-circle-info text-warning me-2"></i>
-                    Catatan
+                  <!-- CATATAN -->
+                  <div>
+                    <div class="fw-semibold mb-2">
+                      <i class="fa-solid fa-circle-info text-warning me-2"></i>
+                      Catatan
+                    </div>
+
+                    <ul class="list-group list-group-flush icd-catatan">
+                      <!-- diisi JS -->
+                    </ul>
                   </div>
-                  <ul class="list-group list-group-flush ps-0 icd-catatan"></ul>
-                </div>
 
+                </div>
               </div>
+
             </div>
 
           </li>
         </template>
+
 
 
       </div>

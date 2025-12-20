@@ -19,6 +19,12 @@ Route::middleware('auth')->group(function () {
     Route::get('diagnosis', [DiagnosisController::class, 'diagnosis'])->name('diagnosis');
     Route::get('diagnosis/search', [DiagnosisController::class, 'search'])->name('diagnosis.search');
 
+    // CATATAN KHUSUS
+    Route::get('catatan', [DiagnosisController::class, 'catatan'])->name('catatan');
+    Route::post('catatan-create', [DiagnosisController::class, 'catatanCreate'])->name('catatan-create');
+    Route::post('catatan-update', [DiagnosisController::class, 'catatanUpdate'])->name('catatan-update');
+    Route::post('catatan-delete', [DiagnosisController::class, 'catatanDelete'])->name('catatan-delete');
+
 
     //ICD Data
     Route::post('icd-create', [IcdController::class, 'icdCreate'])->name('icd-create');
