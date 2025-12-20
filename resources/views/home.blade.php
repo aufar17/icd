@@ -58,7 +58,29 @@
             </div>
 
             <div class="flex-grow-1 text-center text-md-start">
-              <h2 class="fw-bold m-0 text-dark">Validasi Diagnosis</h2>
+              <h2 class="fw-bold m-0 text-dark">Cek Aturan Klaim</h2>
+              <p class="text-muted mt-2 mb-0 fs-5">
+                Temukan aturan klaim berdasarkan kode ICD
+              </p>
+            </div>
+
+            <i class="fa-solid fa-chevron-right arrow"></i>
+          </div>
+        </a>
+      </div>
+
+    </div>
+    <div class="row gy-5 mt-0">
+      <div class="col-12">
+        <a href="{{ route('diagnosis') }}" class="text-decoration-none">
+          <div class="wide-card d-flex flex-column flex-md-row align-items-center px-4 px-md-5 py-5 bg-green">
+
+            <div class="icon-big text-success me-md-4 mb-4 mb-md-0">
+              <i class="fa-solid fa-circle-info"></i>
+            </div>
+
+            <div class="flex-grow-1 text-center text-md-start">
+              <h2 class="fw-bold m-0 text-dark">Catatan Khusus</h2>
               <p class="text-muted mt-2 mb-0 fs-5">
                 Menyediakan proses validasi kode diagnosis pasien secara cepat dan presisi.
               </p>

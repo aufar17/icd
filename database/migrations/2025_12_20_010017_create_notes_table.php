@@ -11,12 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('icd', function (Blueprint $table) {
+        Schema::create('notes', function (Blueprint $table) {
             $table->id();
-            $table->string('code');
-            $table->string('name');
-            $table->tinyInteger('type');
-            $table->string('description');
+            $table->string('kode');
+            $table->text('kebijakan');
+            $table->text('catatan');
             $table->timestamps();
         });
     }
@@ -26,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('icd');
+        Schema::dropIfExists('notes');
     }
 };

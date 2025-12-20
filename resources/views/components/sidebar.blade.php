@@ -18,7 +18,7 @@
                 </li>
                 <x-sidelink label="Home" route="home" :activeRoutes="['home','diagnosis','bpjs']"
                     icon="fa-solid fa-home" />
-                <x-sidelink label="ICD Data" route="icd" icon="fa-solid fa-book-medical" />
+                <x-sidelink label="Tambah Aturan Klaim" route="icd" icon="fa-solid fa-book-medical" />
             </ul>
         </nav>
     </div>

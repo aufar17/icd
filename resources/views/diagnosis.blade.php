@@ -1,133 +1,213 @@
-<x-layout.app :user="$user" title="Home">
+<x-layout.app :user="$user" title="Cari Aturan Klaim">
 
   <div class="container-fluid">
     <div class="row justify-content-center">
-      <div class="col-12 col-xl-10">
+      <div class="col-xl-8 col-lg-10">
 
-        <div class="card border-0 shadow rounded-4">
+        <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden">
+          <div class="card-body p-4 p-md-5 bg-gradient position-relative">
 
-          <div class="card-header bg-primary py-4">
-            <h4 class="mb-0 fw-bolder d-flex align-items-center gap-2 text-white">
-              <i class="fa-solid fa-person-dots-from-line fs-5"></i>
-              Validasi Diagnosis
-            </h4>
-          </div>
+            <div class="position-absolute top-0 end-0 translate-middle-y opacity-25">
+              <i class="fa-solid fa-magnifying-glass fa-10x text-primary"></i>
+            </div>
 
-          <div class="card-body p-4">
+            <div class="position-relative">
+              <span class="badge bg-primary bg-opacity-10 text-primary mb-3 px-3 py-2 rounded-pill">
+                Claim Rules Finder
+              </span>
 
-            <form method="POST">
-              @csrf
+              <h2 class="fw-bold mb-2">Cek Aturan Klaim</h2>
+              <p class="text-muted mb-4 col-md-8">
+                Temukan aturan klaim berdasarkan kode ICD
+              </p>
 
-              <div class="row">
-                <div class="col-md-6 mb-4">
-                  <label class="form-label fw-semibold">Nama Pasien <strong class="text-danger">*</strong></label>
-                  <input type="text" class="form-control input-focus" name="name" placeholder="Nama Pasien" required>
+              <div class="position-relative">
+                <i
+                  class="fa-solid fa-magnifying-glass position-absolute top-50 start-0 translate-middle-y ms-4 text-muted"></i>
+
+                <input type="text" id="searchIcd" class="form-control form-control rounded-2 ps-5 pe-5 shadow-sm"
+                  placeholder="E.g. A01" style="transition: all 0.3s;">
+
+                <div id="loading" class="position-absolute top-50 end-0 translate-middle-y me-4 d-none">
+                  <div class="spinner-border spinner-border-sm text-primary"></div>
                 </div>
-
-                <div class="col-md-6 mb-4">
-                  <label class="form-label fw-semibold">No. RM <strong class="text-danger">*</strong> </label>
-                  <input type="number" class="form-control input-focus" name="text" placeholder="Nomor RM" required>
-                </div>
-
-                <div class="col-12 mb-4 position-relative">
-                  <label class="form-label fw-semibold">
-                    Kode ICD - Diagnosis Utama <strong class="text-danger">*</strong>
-                  </label>
-
-                  <input type="text" id="icd-search" class="form-control input-focus"
-                    placeholder="Cari kode ICD atau diagnosis..." autocomplete="off">
-
-                  <input type="hidden" name="icd_code" id="icd_code">
-
-                  <!-- Result -->
-                  <div id="icd-result" class="list-group position-absolute w-100 shadow-sm d-none"
-                    style="z-index: 1050; max-height: 260px; overflow-y: auto;">
-                  </div>
-                </div>
-
               </div>
 
-              <div class="text-start">
-                <button type="submit" class="btn btn-primary d-inline-flex align-items-center gap-2">
-                  Save
-                </button>
-                <button type="reset" class="btn btn-danger d-inline-flex align-items-center gap-2">
-                  Reset
-                </button>
-              </div>
-
-            </form>
-
+            </div>
           </div>
         </div>
+
+        <ul class="list-group" id="result"></ul>
+
+        <nav class="mt-4">
+          <ul class="pagination justify-content-center" id="pagination"></ul>
+        </nav>
+
+
+        <template id="icd-item-template">
+          <li class="list-group-item border rounded-4 mb-3 shadow-sm">
+
+            <div class="d-flex justify-content-between align-items-center icd-header fs-5 py-2"
+              data-bs-toggle="collapse" style="cursor:pointer">
+              <div class="d-flex align-items-center gap-3">
+                <span
+                  class="badge bg-primary bg-opacity-10 text-primary fw-semibold px-3 py-2 rounded-pill icd-kode"></span>
+                <span class="fw-semibold icd-diagnosis"></span>
+              </div>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+
+            <div class="collapse mt-3 icd-collapse">
+              <div class="border-top pt-3 small">
+
+                <div class="p-3 mb-3 rounded-3 bg-light border">
+                  <div class="d-flex align-items-center mb-1 text-primary fw-semibold">
+                    <i class="fa-solid fa-triangle-exclamation me-2"></i>
+                    Kebijakan
+                  </div>
+                  <p class="mb-0 fw-bold icd-kebijakan"></p>
+                </div>
+
+                <div class="mb-3">
+                  <div class="d-flex align-items-center fw-semibold mb-2">
+                    <i class="fa-solid fa-list-check text-success me-2"></i>
+                    Aspek
+                  </div>
+                  <ul class="list-group list-group-flush ps-0 icd-aspek"></ul>
+                </div>
+
+                <div>
+                  <div class="d-flex align-items-center fw-semibold mb-2">
+                    <i class="fa-solid fa-circle-info text-warning me-2"></i>
+                    Catatan
+                  </div>
+                  <ul class="list-group list-group-flush ps-0 icd-catatan"></ul>
+                </div>
+
+              </div>
+            </div>
+
+          </li>
+        </template>
+
 
       </div>
     </div>
   </div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const input = document.getElementById('icd-search');
-        const resultBox = document.getElementById('icd-result');
-        const hiddenCode = document.getElementById('icd_code');
+    const input      = document.getElementById('searchIcd');
+    const result     = document.getElementById('result');
+    const pagination = document.getElementById('pagination');
+    const loading    = document.getElementById('loading');
+    const tpl        = document.getElementById('icd-item-template');
 
-        let controller;
+    let timer   = null;
+    let keyword = '';
 
-        input.addEventListener('input', function () {
-            const keyword = this.value.trim();
+    function fetchData(page = 1) {
+      loading.classList.remove('d-none');
 
-            if (keyword.length < 2) {
-                resultBox.classList.add('d-none');
-                resultBox.innerHTML = '';
-                return;
-            }
+      fetch(`{{ route('diagnosis.search') }}?q=${encodeURIComponent(keyword)}&page=${page}`)
+        .then(res => res.json())
+        .then(res => {
+          loading.classList.add('d-none');
+          renderResult(res.data || []);
+          renderPagination(res);
+        })
+        .catch(() => loading.classList.add('d-none'));
+    }
 
-            // Cancel request sebelumnya
-            if (controller) controller.abort();
-            controller = new AbortController();
+    function renderResult(data) {
+      result.innerHTML = '';
 
-            fetch(`/api/icd/search?q=${encodeURIComponent(keyword)}`, {
-                signal: controller.signal
-            })
-            .then(res => res.json())
-            .then(data => {
-                resultBox.innerHTML = '';
-                if (!data.length) {
-                    resultBox.innerHTML = `
-                        <div class="list-group-item text-muted small">
-                            Data tidak ditemukan
-                        </div>`;
-                } else {
-                    data.forEach(item => {
-                        resultBox.innerHTML += `
-                            <button type="button"
-                                class="list-group-item list-group-item-action">
-                                <strong>${item.code}</strong> - ${item.name}
-                            </button>`;
-                    });
-                }
-                resultBox.classList.remove('d-none');
-            });
+      if (!data.length) {
+        const li = document.createElement('li');
+        li.className = 'list-group-item text-center text-muted';
+        li.textContent = 'Data tidak ditemukan';
+        result.appendChild(li);
+        return;
+      }
+
+      data.forEach((item, i) => {
+        const node = tpl.content.cloneNode(true);
+        const collapseId = `icd-${item.id}-${i}`;
+
+        node.querySelector('.icd-kode').textContent      = item.kode;
+        node.querySelector('.icd-diagnosis').textContent = item.diagnosis;
+        node.querySelector('.icd-kebijakan').textContent = item.kebijakan ?? '-';
+
+        fillRawLines(node.querySelector('.icd-aspek'), item.aspek);
+        fillRawLines(node.querySelector('.icd-catatan'), item.catatan);
+
+        const header   = node.querySelector('.icd-header');
+        const collapse = node.querySelector('.icd-collapse');
+
+        header.setAttribute('data-bs-target', `#${collapseId}`);
+        collapse.id = collapseId;
+
+        result.appendChild(node);
+      });
+    }
+
+    function renderPagination(meta) {
+      pagination.innerHTML = '';
+
+      if (!meta || meta.last_page <= 1) return;
+
+      for (let i = 1; i <= meta.last_page; i++) {
+        const li = document.createElement('li');
+        li.className = `page-item ${i === meta.current_page ? 'active' : ''}`;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'page-link';
+        btn.textContent = i;
+        btn.addEventListener('click', () => fetchData(i));
+
+        li.appendChild(btn);
+        pagination.appendChild(li);
+      }
+    }
+
+    function fillRawLines(container, text) {
+      container.innerHTML = '';
+
+      if (!text) {
+        const li = document.createElement('li');
+        li.textContent = '-';
+        container.appendChild(li);
+        return;
+      }
+
+      text
+        .split(/\r?\n/)   
+        .map(v => v.trim())
+        .filter(Boolean)
+        .forEach(line => {
+          const li = document.createElement('li');
+          li.textContent = line; 
+          container.appendChild(li);
         });
+    }
 
-        resultBox.addEventListener('click', function (e) {
-            if (!e.target.closest('.list-group-item')) return;
+    input.addEventListener('keyup', function () {
+      clearTimeout(timer);
 
-            const text = e.target.closest('.list-group-item').innerText;
-            const code = text.split(' - ')[0];
+      timer = setTimeout(() => {
+        keyword = this.value.trim();
 
-            input.value = text;
-            hiddenCode.value = code;
-            resultBox.classList.add('d-none');
-        });
+        if (keyword.length < 2) {
+          result.innerHTML = '';
+          pagination.innerHTML = '';
+          return;
+        }
 
-        document.addEventListener('click', function (e) {
-            if (!e.target.closest('#icd-search')) {
-                resultBox.classList.add('d-none');
-            }
-        });
+        fetchData(1);
+      }, 300);
     });
   </script>
+
 
 
 </x-layout.app>

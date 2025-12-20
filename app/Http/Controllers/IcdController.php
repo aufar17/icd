@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Icd;
+use App\Models\Claim;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
