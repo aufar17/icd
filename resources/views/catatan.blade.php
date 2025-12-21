@@ -30,7 +30,7 @@
 
         <ul class="list-group list-group-flush">
           @forelse ($notes as $note)
-          <li class="list-group-item border-0 bg-transparent px-0 mb-2">
+          <li class="list-group-item border-0 bg-transparent p-0">
             <div class="card shadow-sm rounded-4 overflow-hidden">
 
               <div class="card-header bg-white py-4 px-4 border-0 icd-header" data-bs-toggle="collapse"

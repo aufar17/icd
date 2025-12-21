@@ -45,7 +45,7 @@
 
 
         <template id="icd-item-template">
-          <li class="list-group-item border-0 bg-transparent mb-4">
+          <li class="list-group-item border-0 bg-transparent p-0">
 
             <div class="card shadow-sm rounded-4 overflow-hidden">
 
@@ -89,11 +89,9 @@
                     </div>
 
                     <ul class="list-group list-group-flush icd-aspek">
-                      <!-- diisi JS -->
                     </ul>
                   </div>
 
-                  <!-- CATATAN -->
                   <div>
                     <div class="fw-semibold mb-2">
                       <i class="fa-solid fa-circle-info text-warning me-2"></i>
@@ -101,7 +99,6 @@
                     </div>
 
                     <ul class="list-group list-group-flush icd-catatan">
-                      <!-- diisi JS -->
                     </ul>
                   </div>
 
