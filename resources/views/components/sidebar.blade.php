@@ -16,7 +16,7 @@
                     <iconify-icon icon="solar:menu-dots-linear" class="nav-small-cap-icon fs-4"></iconify-icon>
                     <span class="hide-menu">Main Features</span>
                 </li>
-                <x-sidelink label="Home" route="home" :activeRoutes="['home','diagnosis','bpjs']"
+                <x-sidelink label="Home" route="home" :activeRoutes="['home','diagnosis','catatan']"
                     icon="fa-solid fa-home" />
                 <x-sidelink label="Tambah Aturan Klaim" route="icd" icon="fa-solid fa-book-medical" />
             </ul>

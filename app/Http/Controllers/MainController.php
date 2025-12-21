@@ -23,7 +23,7 @@ class MainController extends Controller
     public function icd()
     {
         $user = $this->session();
-        $icd = Icd::get();
+        $icd = Claim::paginate(10);
         $data = [
             'user' => $user,
             'icd' => $icd

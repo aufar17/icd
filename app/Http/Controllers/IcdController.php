@@ -13,11 +13,12 @@ class IcdController extends Controller
         DB::beginTransaction();
 
         try {
-            $create = Icd::create([
-                'code' => $request->code,
-                'name' => $request->name,
-                'type' => $request->type,
-                'description' => $request->description,
+            $create = Claim::create([
+                'kode' => $request->kode,
+                'diagnosis' => $request->diagnosis,
+                'kebijakan' => $request->kebijakan,
+                'catatan' => $request->catatan,
+                'aspek' => $request->aspek,
             ]);
 
             DB::commit();
@@ -34,12 +35,13 @@ class IcdController extends Controller
 
         try {
             $id = $request->id;
-            $icd = Icd::where('id', $id)->first();
+            $icd = Claim::where('id', $id)->first();
             $icd->update([
-                'code' => $request->code,
-                'name' => $request->name,
-                'type' => $request->type,
-                'description' => $request->description,
+                'kode' => $request->kode,
+                'diagnosis' => $request->diagnosis,
+                'kebijakan' => $request->kebijakan,
+                'catatan' => $request->catatan,
+                'aspek' => $request->aspek,
             ]);
 
             DB::commit();
@@ -56,7 +58,7 @@ class IcdController extends Controller
 
         try {
             $id = $request->id;
-            $icd = Icd::where('id', $id)->first();
+            $icd = Claim::where('id', $id)->first();
             $icd->delete();
 
             DB::commit();

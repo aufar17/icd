@@ -1,10 +1,9 @@
-<x-layout.app :user="$user" title="ICD">
+<x-layout.app :user="$user" title="aturan klaim">
 
     <div class="container-fluid">
         <div class="row justify-content-center">
             <div class="col-12 col-xl-10">
 
-                {{-- Alert Success --}}
                 @if (session('success'))
                 <div class="alert alert-success alert-dismissible fade show d-flex align-items-center" role="alert">
                     <i class="fa-solid fa-circle-check fs-5 me-2"></i>
@@ -13,7 +12,6 @@
                 </div>
                 @endif
 
-                {{-- Alert Error --}}
                 @if (session('error'))
                 <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center" role="alert">
                     <i class="fa-solid fa-circle-exclamation fs-5 me-2"></i>
@@ -26,8 +24,8 @@
 
                     <div class="card-header bg-primary py-4">
                         <h4 class="mb-0 fw-bolder d-flex align-items-center gap-2 text-white">
-                            <i class="fa-solid fa-book-medical fs-5"></i>
-                            Data ICD
+                            <i class="fa-solid fa-book-medical fs-5 text-uppercase"></i>
+                            Data aturan klaim
                         </h4>
                     </div>
 
@@ -35,7 +33,7 @@
 
                         <div class="mb-3 text-start">
                             <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalAdd">
-                                <i class="fa-solid fa-plus"></i> Tambah ICD
+                                <i class="fa-solid fa-plus"></i> Tambah
                             </button>
                         </div>
 
@@ -46,19 +44,17 @@
                                         <th>No</th>
                                         <th>Kode ICD</th>
                                         <th>Diagnosis</th>
-                                        <th>Type</th>
-                                        <th>Description</th>
                                         <th>Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @forelse ($icd as $item)
                                     <tr>
-                                        <td class="text-center">{{ $loop->iteration }}</td>
-                                        <td class="text-center">{{ $item->code }}</td>
-                                        <td class="text-center">{{ $item->name }}</td>
-                                        <td class="text-center">{{ $item->type == 1 ? 'Primer' : 'Sekunder' }}</td>
-                                        <td class="text-center">{{ $item->description }}</td>
+                                        <td class="text-center">
+                                            {{ $icd->firstItem() + $loop->index }}
+                                        </td>
+                                        <td class="text-center">{{ $item->kode }}</td>
+                                        <td class="text-center">{{ $item->diagnosis }}</td>
                                         <td class="text-center">
                                             <button class="btn btn-warning btn-sm" data-bs-toggle="modal"
                                                 data-bs-target="#modalEdit{{ $item->id }}">
@@ -77,11 +73,17 @@
                                     @endforelse
                                 </tbody>
                             </table>
+
+                            @if ($icd->hasPages())
+                            <div class="mt-4 d-flex justify-content-end">
+                                {{ $icd->links('pagination::bootstrap-5') }}
+                            </div>
+                            @endif
                         </div>
 
                         @foreach ($icd as $item)
                         <div class="modal fade" id="modalEdit{{ $item->id }}" tabindex="-1" aria-hidden="true">
-                            <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-dialog modal-dialog-centered modal-xl">
                                 <div class="modal-content">
                                     <div class="modal-header bg-secondary">
                                         <h5 class="modal-title text-white">Update ICD Data</h5>
@@ -92,28 +94,29 @@
                                         <div class="modal-body">
                                             <div class="mb-3">
                                                 <label class="form-label">Kode ICD</label>
-                                                <input type="text" class="form-control" placeholder="Kode ICD"
-                                                    name="code" value="{{ $item->code }}">
+                                                <input type="text" class="form-control" required placeholder="Kode ICD"
+                                                    name="kode" value="{{ $item->kode }}">
                                             </div>
                                             <div class="mb-3">
                                                 <label class="form-label">Diagnosis</label>
-                                                <input type="text" class="form-control" name="name"
-                                                    placeholder="Diagnosis" value="{{ $item->name }}">
+                                                <input type="text" class="form-control" name="diagnosis" required
+                                                    placeholder="Diagnosis" value="{{ $item->diagnosis }}">
                                             </div>
                                             <div class="mb-3">
-                                                <label class="form-label">Tipe Diagnosis</label>
-                                                <select name="type" class="form-select" required>
-                                                    <option value="" disabled selected>-- Pilih Tipe --</option>
-                                                    <option value="1" {{ $item->type == 1 ? 'selected' : '' }}>Primer
-                                                    </option>
-                                                    <option value="2" {{ $item->type == 2 ? 'selected' : '' }}>Sekunder
-                                                    </option>
-                                                </select>
+                                                <label class="form-label">Kebijakan</label>
+                                                <textarea name="kebijakan" class="form-control" cols="30" rows="3"
+                                                    required
+                                                    placeholder="Kebijakan Terkait">{{ $item->kebijakan }}</textarea>
                                             </div>
                                             <div class="mb-3">
-                                                <label class="form-label">Deskripsi</label>
-                                                <textarea name="description" class="form-control" cols="30" rows="3"
-                                                    placeholder="Deskripsi ICD">{{$item->description}}</textarea>
+                                                <label class="form-label">Aspek Koding</label>
+                                                <textarea name="aspek" class="form-control" cols="30" rows="3" required
+                                                    placeholder="Aspek Koding">{{ $item->aspek }}</textarea>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Catatan</label>
+                                                <textarea name="catatan" class="form-control" cols="30" rows="3"
+                                                    required placeholder="Catatan">{{ $item->catatan }}</textarea>
                                             </div>
                                         </div>
                                         <div class="modal-footer">
@@ -152,10 +155,11 @@
                         @endforeach
 
                         <div class="modal fade" id="modalAdd" tabindex="-1" aria-hidden="true">
-                            <div class="modal-dialog modal-dialog-centered ">
+                            <div class="modal-dialog modal-dialog-centered modal-xl">
                                 <div class="modal-content">
                                     <div class="modal-header bg-secondary">
-                                        <h5 class="modal-title text-white">New ICD Data</h5>
+                                        <i class="fa-solid fa-plus me-2 text-white"></i>
+                                        <h5 class="modal-title text-white">Tambah Aturan Klaim</h5>
                                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                                     </div>
                                     <form action="{{ route('icd-create') }}" method="POST">
@@ -163,26 +167,28 @@
                                         <div class="modal-body">
                                             <div class="mb-3">
                                                 <label class="form-label">Kode ICD</label>
-                                                <input type="text" class="form-control" placeholder="Kode ICD"
-                                                    name="code">
+                                                <input type="text" class="form-control" required placeholder="Kode ICD"
+                                                    name="kode">
                                             </div>
                                             <div class="mb-3">
                                                 <label class="form-label">Diagnosis</label>
-                                                <input type="text" class="form-control" name="name"
+                                                <input type="text" class="form-control" name="diagnosis" required
                                                     placeholder="Diagnosis">
                                             </div>
                                             <div class="mb-3">
-                                                <label class="form-label">Tipe Diagnosis</label>
-                                                <select name="type" class="form-select">
-                                                    <option value="1">-- Pilih Tipe --</option>
-                                                    <option value="1">Primer</option>
-                                                    <option value="2">Sekunder</option>
-                                                </select>
+                                                <label class="form-label">Kebijakan</label>
+                                                <textarea name="kebijakan" class="form-control" cols="30" rows="3"
+                                                    required placeholder="Kebijakan Terkait"></textarea>
                                             </div>
                                             <div class="mb-3">
-                                                <label class="form-label">Deskripsi</label>
-                                                <textarea name="description" class="form-control" cols="30" rows="3"
-                                                    placeholder="Deskripsi ICD"></textarea>
+                                                <label class="form-label">Aspek Koding</label>
+                                                <textarea name="aspek" class="form-control" cols="30" rows="3" required
+                                                    placeholder="Aspek Koding"></textarea>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Catatan</label>
+                                                <textarea name="catatan" class="form-control" cols="30" rows="3"
+                                                    required placeholder="Catatan"></textarea>
                                             </div>
                                         </div>
                                         <div class="modal-footer">
